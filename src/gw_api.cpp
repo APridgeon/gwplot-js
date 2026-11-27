@@ -372,6 +372,7 @@ public:
     bool translation() const { return plot->opts.show_translation; }
     int translationFrame() const { return plot->opts.translation_frame + 1; }
     std::string translationStrand() const { return plot->opts.translation_strand ? "+" : "-"; }
+    bool refComplement() const { return plot->opts.ref_complement; }
     void setTranslation(bool enabled) { applyCommand(enabled ? "translate on" : "translate off"); }
     void setTranslationFrame(int frame) {
         if (frame < 1 || frame > 3) throw std::invalid_argument("Frame must be 1, 2 or 3");
@@ -485,6 +486,7 @@ EMSCRIPTEN_BINDINGS(gwplot) {
         .function("translation", &Gw::translation)
         .function("translationFrame", &Gw::translationFrame)
         .function("translationStrand", &Gw::translationStrand)
+        .function("refComplement", &Gw::refComplement)
         .function("setTranslation", &Gw::setTranslation)
         .function("setTranslationFrame", &Gw::setTranslationFrame)
         .function("setTranslationStrand", &Gw::setTranslationStrand)

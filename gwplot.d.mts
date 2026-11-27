@@ -171,6 +171,7 @@ export class Gw {
   /** 1, 2 or 3 */
   translationFrame(): number
   translationStrand(): '+' | '-'
+  refComplement(): boolean
   setTranslation(enabled: boolean): void
   setTranslationFrame(frame: 1 | 2 | 3): void
   setTranslationStrand(strand: '+' | 'forward' | 'f' | 'plus' | '-' | 'reverse' | 'r' | 'minus'): void
