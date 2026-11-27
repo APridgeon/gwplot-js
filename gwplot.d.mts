@@ -135,6 +135,8 @@ export class Gw {
   redraw(): boolean
   vscroll(): number
   setVscroll(value: number): void
+  setActiveRegionIndex(index: number): void
+  regionCount(): number
   /** Peak read depth over the alignments, to size a scrollbar. */
   pileupDepth(): number
   /** The loaded annotation tracks, in draw order. */

@@ -272,6 +272,11 @@ public:
 
     int vscroll() const { return plot->collections.empty() ? 0 : plot->collections[0].vScroll; }
     void setVscroll(int value) { plot->setVScroll(value); }
+    // Select the pane later commands act on, e.g. sort (gwplot's set_active_region_index)
+    void setActiveRegionIndex(int index) {
+        if (index >= 0 && index < static_cast<int>(plot->regions.size())) plot->regionSelection = index;
+    }
+    int regionCount() const { return static_cast<int>(plot->regions.size()); }
 
     // Peak read depth over the alignments: the read layout stops at ylim, so this sizes
     // the scrollbar.
@@ -457,6 +462,8 @@ EMSCRIPTEN_BINDINGS(gwplot) {
         .function("redraw", &Gw::redraw)
         .function("vscroll", &Gw::vscroll)
         .function("setVscroll", &Gw::setVscroll)
+        .function("setActiveRegionIndex", &Gw::setActiveRegionIndex)
+        .function("regionCount", &Gw::regionCount)
         .function("pileupDepth", &Gw::pileupDepth)
         .function("tracks", &Gw::tracks)
         .function("viewport", &Gw::viewport)
