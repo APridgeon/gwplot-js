@@ -172,10 +172,15 @@ export class Gw {
   translation(): boolean
   /** 1, 2 or 3 */
   translationFrame(): number
+  /** The strand shown, for the reference row and the translation track ('-': the
+   *  reference complemented, the - strand translated). */
+  strand(): '+' | '-'
+  /** Alias of strand(). */
   translationStrand(): '+' | '-'
-  refComplement(): boolean
   setTranslation(enabled: boolean): void
   setTranslationFrame(frame: 1 | 2 | 3): void
+  setStrand(strand: '+' | 'forward' | 'f' | 'plus' | '-' | 'reverse' | 'r' | 'minus'): void
+  /** Alias of setStrand(). */
   setTranslationStrand(strand: '+' | 'forward' | 'f' | 'plus' | '-' | 'reverse' | 'r' | 'minus'): void
 
   // --- Drawing

@@ -376,22 +376,24 @@ public:
 
     bool translation() const { return plot->opts.show_translation; }
     int translationFrame() const { return plot->opts.translation_frame + 1; }
-    std::string translationStrand() const { return plot->opts.translation_strand ? "+" : "-"; }
-    // the - strand is shown: the reference complemented (one strand with the translation)
-    bool refComplement() const { return !plot->opts.translation_strand; }
+    // The strand shown, for the reference row and the translation track ("-": the
+    // reference complemented, the - strand translated)
+    std::string strand() const { return plot->opts.forward_strand ? "+" : "-"; }
+    std::string translationStrand() const { return strand(); }  // alias of strand()
     void setTranslation(bool enabled) { applyCommand(enabled ? "translate on" : "translate off"); }
     void setTranslationFrame(int frame) {
         if (frame < 1 || frame > 3) throw std::invalid_argument("Frame must be 1, 2 or 3");
         applyCommand("translate frame " + std::to_string(frame));
     }
-    void setTranslationStrand(const std::string& strand) {
+    void setTranslationStrand(const std::string& strand) { setStrand(strand); }  // alias of setStrand()
+    void setStrand(const std::string& strand) {
         std::string s = strand;
         std::transform(s.begin(), s.end(), s.begin(), ::tolower);
         static const std::vector<std::string> allowed{"+", "forward", "f", "plus", "-", "reverse", "r", "minus"};
         if (std::find(allowed.begin(), allowed.end(), s) == allowed.end()) {
             throw std::invalid_argument("Strand must be one of + forward f plus - reverse r minus");
         }
-        applyCommand("translate strand " + s);
+        applyCommand("strand " + s);
     }
 
     // --- Drawing ----------------------------------------------------------------------
@@ -493,10 +495,11 @@ EMSCRIPTEN_BINDINGS(gwplot) {
         .function("setTrackHeight", &Gw::setTrackHeight)
         .function("translation", &Gw::translation)
         .function("translationFrame", &Gw::translationFrame)
+        .function("strand", &Gw::strand)
         .function("translationStrand", &Gw::translationStrand)
-        .function("refComplement", &Gw::refComplement)
         .function("setTranslation", &Gw::setTranslation)
         .function("setTranslationFrame", &Gw::setTranslationFrame)
+        .function("setStrand", &Gw::setStrand)
         .function("setTranslationStrand", &Gw::setTranslationStrand)
         .function("draw", &Gw::draw)
         .function("pixels", &Gw::pixels)

@@ -51,7 +51,7 @@ new Module.Gw('/data/ref.fa', 1200)
 // @ts-expect-error not a method
 gw.addBams('/data/sample.bam')
 // @ts-expect-error a string, not a number
-const frame: number = gw.translationStrand()
+const frame: number = gw.strand()
 // @ts-expect-error not a field
 viewport.regions[0].name
 
