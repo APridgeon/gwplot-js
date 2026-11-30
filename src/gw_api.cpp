@@ -377,7 +377,8 @@ public:
     bool translation() const { return plot->opts.show_translation; }
     int translationFrame() const { return plot->opts.translation_frame + 1; }
     std::string translationStrand() const { return plot->opts.translation_strand ? "+" : "-"; }
-    bool refComplement() const { return plot->opts.ref_complement; }
+    // the - strand is shown: the reference complemented (one strand with the translation)
+    bool refComplement() const { return !plot->opts.translation_strand; }
     void setTranslation(bool enabled) { applyCommand(enabled ? "translate on" : "translate off"); }
     void setTranslationFrame(int frame) {
         if (frame < 1 || frame > 3) throw std::invalid_argument("Frame must be 1, 2 or 3");
